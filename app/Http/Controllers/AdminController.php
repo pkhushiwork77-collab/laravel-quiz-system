@@ -38,6 +38,19 @@ class AdminController extends Controller
         if(!$admin){
             return redirect('admin-login');
         }
-        return view('admin', ['admin' => $admin->name]);
+        return view('admin', ['name' => $admin->name]);
+    }
+
+    public function categories() {
+        $admin = Session::get('admin');
+        if(!$admin){
+            return redirect('admin-login');
+        }
+        return view('categories', ['name' => $admin->name]);
+    }
+
+    public function logout() {
+        Session::forget('admin');
+        return redirect('admin-login');
     }
 }
